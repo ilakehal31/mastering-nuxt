@@ -4,6 +4,25 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   css: ['~/assets/css/main.css'],
-
-  modules: ['@nuxt/ui', '@nuxt/eslint'],
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxtjs/mdc'],
+  runtimeConfig: {
+    openaiApiKey: '',
+  },
+  vite: {
+    optimizeDeps: {
+      include: ['debug'],
+    },
+  },
+  mdc: {
+    highlight: {
+      theme: 'material-theme-palenight',
+      langs: [
+        'html',
+        'markdown',
+        'vue',
+        'typescript',
+        'javascript',
+      ]
+    },
+  },
 })
